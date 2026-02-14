@@ -1,0 +1,803 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Project Hackman - Shelbyville</title>
+  <meta name="description" content="Project Hackman brings a planned investment to Shelbyville that supports essential digital services and delivers long-term local benefits.">
+
+  <!-- Open Graph / Social Share Card -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Project Hackman - Shelbyville">
+  <meta property="og:description" content="Project Hackman brings a planned investment to Shelbyville that supports essential digital services and delivers long-term local benefits.">
+  <meta property="og:image" content="og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Project Hackman - Shelbyville">
+  <meta name="twitter:description" content="Project Hackman brings a planned investment to Shelbyville that supports essential digital services and delivers long-term local benefits.">
+  <meta name="twitter:image" content="og-image.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    /* ========== RESET & BASE ========== */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Inter', sans-serif;
+      color: rgb(58, 65, 70);
+      line-height: 1.5;
+      background: rgb(212, 238, 255);
+      -webkit-font-smoothing: antialiased;
+    }
+    img { max-width: 100%; display: block; }
+    a { color: rgb(2, 121, 202); text-decoration: none; }
+
+    /* ========== LAYOUT ========== */
+    .container { max-width: 1024px; margin: 0 auto; padding: 0 40px; }
+    .container-wide { max-width: 1200px; margin: 0 auto; padding: 0 40px; }
+
+    /* ========== NAVIGATION ========== */
+    .nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+      background: rgba(255, 255, 255, 0.97);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(0, 56, 64, 0.08);
+    }
+    .nav-inner {
+      max-width: 1200px; margin: 0 auto;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 10px 40px;
+    }
+    .nav-logo {
+      display: flex; align-items: center; gap: 10px;
+    }
+    .nav-logo img { height: 96px; width: auto; }
+    .nav-cta {
+      display: inline-block; padding: 8px 24px;
+      border: 2px solid rgb(0, 56, 64); border-radius: 100px;
+      color: rgb(0, 56, 64); font-size: 0.875rem; font-weight: 500;
+      text-decoration: none;
+    }
+
+    /* ========== HERO ========== */
+    .hero {
+      background: rgb(212, 238, 255);
+      padding: 160px 0 60px;
+      min-height: 650px;
+      display: flex; align-items: center;
+    }
+    .hero-grid {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: center;
+    }
+    .hero-label {
+      font-size: 1.625rem; font-weight: 500; color: rgb(0, 56, 64);
+      margin-bottom: 8px; letter-spacing: 0.02em;
+    }
+    .hero-title {
+      font-size: 5.5rem; font-weight: 400; color: rgb(0, 0, 0);
+      line-height: 1.05; margin-bottom: 0;
+    }
+    .hero-text {
+      font-size: 1.25rem; color: rgb(58, 65, 70); line-height: 1.55;
+    }
+    .hero-text p { margin-bottom: 20px; }
+    .btn-secondary {
+      display: inline-block; padding: 12px 32px;
+      border: 2px solid rgb(0, 56, 64); border-radius: 100px;
+      color: rgb(0, 56, 64); font-size: 1rem; font-weight: 500;
+      text-decoration: none;
+      font-family: 'Inter', sans-serif; cursor: pointer;
+      background: transparent;
+    }
+
+    /* ========== SITE PLAN SECTION ========== */
+    .site-plan-section {
+      background: rgb(212, 238, 255);
+      padding: 20px 0 40px;
+    }
+    .site-plan-section img {
+      max-width: 900px; width: 100%; height: auto; display: block;
+      margin: 0 auto; border-radius: 8px;
+      box-shadow: 0 4px 24px rgba(0, 56, 64, 0.1);
+    }
+
+    /* ========== INTRO / WHAT IS SECTION ========== */
+    .intro-section {
+      background: rgb(212, 238, 255);
+      padding: 80px 0;
+    }
+    .intro-text {
+      font-size: 1.375rem; color: rgb(0, 0, 0); line-height: 1.6;
+      max-width: 900px; margin: 0 auto;
+    }
+    .intro-text h2 {
+      font-size: 2rem; font-weight: 600; color: rgb(0, 56, 64);
+      margin-bottom: 24px;
+    }
+    .intro-text h3 {
+      font-size: 1.5rem; font-weight: 600; color: rgb(0, 56, 64);
+      margin-top: 32px; margin-bottom: 16px;
+    }
+    .intro-text p { margin-bottom: 20px; font-size: 1.1rem; }
+
+    /* ========== CARDS SECTION ========== */
+    .cards-section {
+      background: rgb(212, 238, 255);
+      padding: 40px 0 80px;
+    }
+    .cards-section .section-title {
+      font-size: 2.5rem; font-weight: 500; color: rgb(0, 0, 0);
+      text-align: center; margin-bottom: 48px;
+    }
+    .cards-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 30px;
+    }
+    .card {
+      background: #fff; border-radius: 8px; overflow: hidden;
+    }
+    .card-img {
+      width: 100%; aspect-ratio: 3 / 2; object-fit: cover;
+    }
+    .card-body { padding: 24px; }
+    .card-body h3 {
+      font-size: 1.375rem; font-weight: 500; color: rgb(0, 0, 0);
+      margin-bottom: 12px; line-height: 1.3;
+    }
+    .card-body p {
+      font-size: 0.95rem; color: rgb(58, 65, 70); line-height: 1.55;
+      margin-bottom: 16px;
+    }
+    .card-link {
+      display: inline-block; padding: 8px 24px;
+      border: 1px solid rgb(3, 4, 3); border-radius: 100px;
+      color: rgb(3, 4, 3); font-size: 0.9rem; font-weight: 400;
+      text-decoration: none;
+    }
+
+    /* ========== SUPPORTING TEXT ========== */
+    .supporting-section {
+      background: rgb(212, 238, 255);
+      padding: 60px 0 80px;
+    }
+    .supporting-section .content {
+      max-width: 900px; margin: 0 auto;
+    }
+    .supporting-section h2 {
+      font-size: 2rem; font-weight: 600; color: rgb(0, 56, 64);
+      margin-bottom: 20px;
+    }
+    .supporting-section p {
+      font-size: 1.05rem; line-height: 1.6;
+      margin-bottom: 16px;
+    }
+
+    /* ========== AT A GLANCE ========== */
+    .glance-section {
+      background: rgb(212, 238, 255);
+      padding: 100px 0 80px;
+    }
+    .glance-section .section-title {
+      font-size: 3.25rem; font-weight: 500; color: rgb(0, 0, 0);
+      text-align: center; margin-bottom: 60px;
+    }
+    .glance-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px;
+      text-align: center; margin-bottom: 50px;
+    }
+    .glance-grid-2 {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px;
+      text-align: center;
+    }
+    .glance-item { padding: 10px 20px; }
+    .glance-icon {
+      width: 90px; height: 90px; margin: 0 auto 16px;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .glance-icon svg { width: 72px; height: 72px; fill: rgb(0, 56, 64); }
+    .glance-item h3 {
+      font-size: 1.5rem; font-weight: 500; color: rgb(0, 0, 0);
+      margin-bottom: 10px;
+    }
+    .glance-item p {
+      font-size: 0.9rem; color: rgb(58, 65, 70); line-height: 1.55;
+    }
+
+    /* ========== COMMUNITY BENEFITS ========== */
+    .benefits-section {
+      background: rgb(212, 238, 255);
+      padding: 80px 0;
+    }
+    .benefits-section h2 {
+      font-size: 2.5rem; font-weight: 500; color: rgb(0, 0, 0);
+      text-align: center; margin-bottom: 40px;
+    }
+    .benefits-section .content {
+      max-width: 900px; margin: 0 auto;
+    }
+    .benefits-section p {
+      font-size: 1.05rem; line-height: 1.6;
+      margin-bottom: 16px;
+    }
+
+    /* ========== ENVIRONMENTAL / INFRASTRUCTURE ========== */
+    .env-section {
+      background: rgb(188, 227, 255);
+      padding: 80px 0;
+    }
+    .env-section h2 {
+      font-size: 2.5rem; font-weight: 500; color: rgb(0, 0, 0);
+      margin-bottom: 48px; text-align: center;
+    }
+    .env-grid {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 60px 50px;
+      max-width: 1000px; margin: 0 auto;
+    }
+    .env-item h3 {
+      font-size: 1.375rem; font-weight: 600; color: rgb(0, 56, 64);
+      margin-bottom: 12px;
+    }
+    .env-item p {
+      font-size: 0.95rem; line-height: 1.6;
+      margin-bottom: 12px;
+    }
+
+    /* ========== FAQ SECTION ========== */
+    .faq-section {
+      background: rgb(212, 238, 255);
+      padding: 100px 0 80px;
+    }
+    .faq-section .section-title {
+      font-size: 3.25rem; font-weight: 400; color: rgb(0, 0, 0);
+      text-align: center; margin-bottom: 60px;
+    }
+    .faq-list { max-width: 1000px; margin: 0 auto; }
+    .faq-item {
+      display: grid; grid-template-columns: 1fr 2fr; gap: 30px;
+      padding: 32px 0;
+      border-bottom: 1px solid rgba(0, 56, 64, 0.12);
+    }
+    .faq-item:first-child { border-top: 1px solid rgba(0, 56, 64, 0.12); }
+    .faq-question {
+      font-size: 1.125rem; font-weight: 500; color: rgb(0, 0, 0);
+      line-height: 1.4;
+    }
+    .faq-answer p {
+      font-size: 0.9rem; color: rgb(58, 65, 70); line-height: 1.6;
+      margin-bottom: 12px;
+    }
+    .faq-answer p:last-child { margin-bottom: 0; }
+
+    /* ========== CONTACT SECTION ========== */
+    .contact-section {
+      background: rgb(188, 227, 255);
+      padding: 100px 0;
+    }
+    .contact-grid {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 60px;
+      align-items: start;
+    }
+    .contact-left h2 {
+      font-size: 3.25rem; font-weight: 400; color: rgb(0, 0, 0);
+      margin-bottom: 16px;
+    }
+    .contact-left p {
+      font-size: 1.125rem; color: rgb(58, 65, 70); line-height: 1.5;
+    }
+    .contact-form { display: flex; flex-direction: column; gap: 16px; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .form-group { display: flex; flex-direction: column; }
+    .form-group label {
+      font-size: 0.875rem; font-weight: 500; color: rgb(0, 56, 64);
+      margin-bottom: 6px;
+    }
+    .form-group input,
+    .form-group textarea {
+      padding: 12px 16px; border: 1.5px solid rgba(0, 56, 64, 0.25);
+      border-radius: 6px; font-family: 'Inter', sans-serif;
+      font-size: 0.9rem; color: rgb(58, 65, 70);
+      background: rgba(255, 255, 255, 0.6);
+    }
+    .form-group input:focus,
+    .form-group textarea:focus {
+      outline: none; border-color: rgb(0, 56, 64);
+      background: rgba(255, 255, 255, 0.9);
+    }
+    .form-group textarea { resize: vertical; min-height: 100px; }
+    .form-consent {
+      font-size: 0.75rem; color: rgb(88, 98, 100); line-height: 1.5;
+    }
+    .btn-submit {
+      display: inline-block; padding: 12px 40px;
+      border: 2px solid rgb(0, 56, 64); border-radius: 100px;
+      color: rgb(0, 56, 64); font-size: 1rem; font-weight: 500;
+      background: transparent; cursor: pointer;
+      font-family: 'Inter', sans-serif;
+      align-self: flex-start;
+    }
+
+    /* ========== FOOTER ========== */
+    .footer {
+      background: rgb(252, 254, 255);
+      padding: 50px 0;
+    }
+    .footer-inner {
+      display: flex; justify-content: space-between; align-items: center;
+    }
+    .footer-logo img { height: 88px; width: auto; }
+    .footer-links { display: flex; gap: 24px; }
+    .footer-links a {
+      font-size: 0.6875rem; font-weight: 700; color: rgb(58, 65, 70);
+      text-decoration: none;
+    }
+
+    /* ========== RESPONSIVE ========== */
+    @media (max-width: 999px) {
+      .container, .container-wide { padding: 0 6.5vw; }
+      .hero-grid { grid-template-columns: 1fr; gap: 32px; }
+      .hero-title { font-size: 3.5rem; }
+      .hero { min-height: auto; padding: 140px 0 60px; }
+      .cards-grid { grid-template-columns: repeat(2, 1fr); }
+      .glance-grid, .glance-grid-2 { grid-template-columns: repeat(2, 1fr); }
+      .faq-item { grid-template-columns: 1fr; gap: 12px; }
+      .contact-grid { grid-template-columns: 1fr; gap: 40px; }
+      .env-grid { grid-template-columns: 1fr; gap: 40px; }
+      .nav-logo img { height: 72px; }
+      .footer-logo img { height: 64px; }
+    }
+    @media (max-width: 749px) {
+      .container, .container-wide { padding: 0 6.667vw; }
+      .hero-title { font-size: 2.75rem; }
+      .hero-label { font-size: 1.25rem; }
+      .hero-text { font-size: 1.05rem; }
+      .cards-grid { grid-template-columns: 1fr; }
+      .glance-grid, .glance-grid-2 { grid-template-columns: 1fr; }
+      .glance-section .section-title,
+      .faq-section .section-title,
+      .contact-left h2 { font-size: 2.25rem; }
+      .cards-section .section-title,
+      .benefits-section h2,
+      .env-section h2 { font-size: 1.75rem; }
+      .form-row { grid-template-columns: 1fr; }
+      .footer-inner { flex-direction: column; gap: 20px; text-align: center; }
+      .footer-links { flex-direction: column; gap: 8px; }
+      .nav-inner { padding: 8px 20px; }
+      .nav-logo img { height: 56px; }
+      .footer-logo img { height: 48px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ==================== NAVIGATION ==================== -->
+<nav class="nav">
+  <div class="nav-inner">
+    <div class="nav-logo">
+      <img src="prologis_logo.png" alt="Prologis">
+    </div>
+    <a href="#contact" class="nav-cta">Contact Our Team</a>
+  </div>
+</nav>
+
+<!-- ==================== HERO ==================== -->
+<section class="hero">
+  <div class="container-wide">
+    <div class="hero-grid">
+      <div>
+        <div class="hero-label">SHELBYVILLE, INDIANA</div>
+        <h1 class="hero-title">Project<br>Hackman</h1>
+      </div>
+      <div>
+        <div class="hero-text">
+          <p><strong>Project Hackman brings a planned investment to Shelbyville that supports essential digital services and delivers long-term local benefits.</strong></p>
+          <p>This project delivers meaningful benefits that extend well beyond its footprint. The substantial tax revenue it generates can be reinvested locally, supporting classrooms, maintaining parks and libraries, improving roads and utilities and strengthening essential community services.</p>
+          <a href="#contact" class="btn-secondary">Contact Our Team</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== SITE PLAN IMAGE ==================== -->
+<section class="site-plan-section">
+  <img src="site-plan.jpg" alt="Conceptual Site Plan – Shelbyville, Indiana">
+</section>
+
+<!-- ==================== WHAT IS A DATA CENTER? ==================== -->
+<section class="intro-section">
+  <div class="container">
+    <div class="intro-text">
+      <h2>What Does a Data Center Do for the Community?</h2>
+      <h3>What Is a Data Center?</h3>
+      <p>You may have heard the term "data center," but what does it really mean for Shelbyville? A data center is the secure, behind-the-scenes facility that stores and manages the digital information we all rely on every day. Data centers have been around for decades. They function like the digital engine room of modern life, supporting everything from emergency response systems and school communications to online banking, healthcare records and small business operations.</p>
+      <h3>How Data Centers Support Daily Life</h3>
+      <p>Data centers are a critical part of the community's digital foundation. While most people never see them, they quietly keep essential services running. Hospitals use them to securely manage patient information, educators rely on them to connect with students and families, businesses depend on them to help serve customers and residents use them to stay in touch with loved ones. Reliable digital infrastructure helps ensure that Shelbyville can function safely, efficiently and connected.</p>
+      <h3>Local Jobs and Local Revenue</h3>
+      <p>From construction through long-term operations, this project represents a significant investment in Shelbyville. It will create local jobs and generate dependable tax revenue that stays local. That revenue can be reinvested into community priorities such as public schools, parks, libraries, roads, utilities and emergency services.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== HOW DOES THIS PROJECT HELP? (3 CARDS) ==================== -->
+<section class="cards-section">
+  <div class="container-wide">
+    <h2 class="section-title">How Does This Project Help Shelbyville?</h2>
+    <div class="cards-grid">
+      <!-- Card 1 -->
+      <div class="card">
+        <div style="aspect-ratio: 3/2; background: linear-gradient(135deg, rgba(0,56,64,0.08), rgba(0,194,178,0.12)); display:flex; align-items:center; justify-content:center;">
+          <svg width="80" height="80" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="8" y="16" width="48" height="32" rx="4" stroke="rgb(0,56,64)" stroke-width="2.5" fill="none"/>
+            <line x1="8" y1="28" x2="56" y2="28" stroke="rgb(0,56,64)" stroke-width="2"/>
+            <circle cx="16" cy="22" r="2" fill="rgb(0,194,178)"/>
+            <circle cx="24" cy="22" r="2" fill="rgb(0,194,178)"/>
+            <circle cx="32" cy="22" r="2" fill="rgb(0,194,178)"/>
+            <rect x="14" y="33" width="36" height="3" rx="1.5" fill="rgba(0,56,64,0.2)"/>
+            <rect x="14" y="40" width="24" height="3" rx="1.5" fill="rgba(0,56,64,0.2)"/>
+          </svg>
+        </div>
+        <div class="card-body">
+          <h3>Reliable Modern Infrastructure</h3>
+          <p>Data centers support nearly every aspect of daily life and are essential to a secure and competitive economy. Creating reliable digital infrastructure through Project Hackman will help attract new business, infrastructure and technology to Shelbyville and the surrounding areas.</p>
+          <a href="#glance" class="card-link">Learn more</a>
+        </div>
+      </div>
+      <!-- Card 2 -->
+      <div class="card">
+        <div style="aspect-ratio: 3/2; background: linear-gradient(135deg, rgba(0,56,64,0.08), rgba(0,194,178,0.12)); display:flex; align-items:center; justify-content:center;">
+          <svg width="80" height="80" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="14" y="12" width="36" height="44" rx="3" stroke="rgb(0,56,64)" stroke-width="2.5" fill="none"/>
+            <line x1="14" y1="22" x2="50" y2="22" stroke="rgb(0,56,64)" stroke-width="2"/>
+            <text x="32" y="19" text-anchor="middle" font-family="Inter" font-size="7" font-weight="700" fill="rgb(0,56,64)">$</text>
+            <rect x="20" y="28" width="24" height="3" rx="1.5" fill="rgba(0,56,64,0.2)"/>
+            <rect x="20" y="34" width="24" height="3" rx="1.5" fill="rgba(0,56,64,0.2)"/>
+            <rect x="20" y="40" width="16" height="3" rx="1.5" fill="rgba(0,56,64,0.2)"/>
+            <circle cx="40" cy="48" r="4" stroke="rgb(0,194,178)" stroke-width="2" fill="none"/>
+            <polyline points="38,48 40,50 44,46" stroke="rgb(0,194,178)" stroke-width="1.5" fill="none"/>
+          </svg>
+        </div>
+        <div class="card-body">
+          <h3>Jobs &amp; Revenue That Stay Local</h3>
+          <p>From construction through long-term operations, Project Hackman will create 330 full-time jobs and 5,750 construction jobs. When fully constructed, the total expected investment is up to $10 billion, providing diversified, consistent tax revenue to support roads, emergency services, and local schools.</p>
+          <a href="#benefits" class="card-link">Learn more</a>
+        </div>
+      </div>
+      <!-- Card 3 -->
+      <div class="card">
+        <div style="aspect-ratio: 3/2; background: linear-gradient(135deg, rgba(0,56,64,0.08), rgba(0,194,178,0.12)); display:flex; align-items:center; justify-content:center;">
+          <svg width="80" height="80" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="22" cy="24" r="8" stroke="rgb(0,56,64)" stroke-width="2.5" fill="none"/>
+            <circle cx="42" cy="24" r="8" stroke="rgb(0,56,64)" stroke-width="2.5" fill="none"/>
+            <path d="M10 52c0-8 5.5-14 12-14s12 6 12 14" stroke="rgb(0,56,64)" stroke-width="2.5" fill="none"/>
+            <path d="M30 52c0-8 5.5-14 12-14s12 6 12 14" stroke="rgb(0,56,64)" stroke-width="2.5" fill="none"/>
+            <circle cx="32" cy="44" r="5" fill="rgb(0,194,178)" opacity="0.3"/>
+          </svg>
+        </div>
+        <div class="card-body">
+          <h3>Built with Community in Mind</h3>
+          <p>Nothing is more important to Prologis than being a collaborative community partner for Shelbyville. The project is designed to meet all local regulations, minimize impacts on neighboring property owners and integrate responsibly into the surrounding area.</p>
+          <a href="#blend" class="card-link">Learn more</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== SUPPORTING SHELBYVILLE ==================== -->
+<section class="supporting-section">
+  <div class="container">
+    <div class="content">
+      <h2>Supporting Shelbyville</h2>
+      <p>Investing in strong, sustainable and secure data infrastructure here at home brings a significant new tax base, lowering the tax burden on all citizens through an up to $10 billion investment. This helps keep the community competitive both technologically and economically while preserving the essential services we all need.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== AT A GLANCE ==================== -->
+<section class="glance-section" id="glance">
+  <div class="container-wide">
+    <h2 class="section-title">Project Hackman: At a Glance</h2>
+
+    <!-- Row 1: Size, Power, Water -->
+    <div class="glance-grid">
+      <div class="glance-item">
+        <div class="glance-icon">
+          <svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
+            <rect x="6" y="20" width="22" height="28" rx="2" stroke="rgb(0,56,64)" stroke-width="2.5" fill="none"/>
+            <rect x="36" y="14" width="22" height="34" rx="2" stroke="rgb(0,56,64)" stroke-width="2.5" fill="none"/>
+            <line x1="12" y1="26" x2="22" y2="26" stroke="rgb(0,56,64)" stroke-width="1.5"/>
+            <line x1="12" y1="32" x2="22" y2="32" stroke="rgb(0,56,64)" stroke-width="1.5"/>
+            <line x1="12" y1="38" x2="22" y2="38" stroke="rgb(0,56,64)" stroke-width="1.5"/>
+            <line x1="42" y1="20" x2="52" y2="20" stroke="rgb(0,56,64)" stroke-width="1.5"/>
+            <line x1="42" y1="26" x2="52" y2="26" stroke="rgb(0,56,64)" stroke-width="1.5"/>
+            <line x1="42" y1="32" x2="52" y2="32" stroke="rgb(0,56,64)" stroke-width="1.5"/>
+            <line x1="42" y1="38" x2="52" y2="38" stroke="rgb(0,56,64)" stroke-width="1.5"/>
+          </svg>
+        </div>
+        <h3>Size</h3>
+        <p>A multi-building data center campus with phased buildout over approximately 10 years. When fully constructed, up to 11 buildings with 330 full-time employees.</p>
+      </div>
+      <div class="glance-item">
+        <div class="glance-icon">
+          <svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
+            <path d="M32 8 L32 20" stroke="rgb(0,56,64)" stroke-width="3" stroke-linecap="round"/>
+            <path d="M26 14 L32 8 L38 14" stroke="rgb(0,56,64)" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="32" cy="36" r="16" stroke="rgb(0,56,64)" stroke-width="2.5" fill="none"/>
+            <path d="M32 26 L32 36 L40 36" stroke="rgb(0,56,64)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            <line x1="24" y1="56" x2="40" y2="56" stroke="rgb(0,56,64)" stroke-width="2.5" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <h3>Power</h3>
+        <p>Prologis is committed to funding 100% of power system upgrades required to serve the site, along with 100% of all utility costs. These improvements strengthen the broader utility network at no cost to the taxpayer.</p>
+      </div>
+      <div class="glance-item">
+        <div class="glance-icon">
+          <svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
+            <path d="M32 8 C32 8 16 28 16 40 C16 48.837 23.163 56 32 56 C40.837 56 48 48.837 48 40 C48 28 32 8 32 8Z" stroke="rgb(0,56,64)" stroke-width="2.5" fill="none"/>
+            <path d="M24 42 C24 42 28 36 32 36 C36 36 40 42 40 42" stroke="rgb(0,56,64)" stroke-width="2" fill="none" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <h3>Water</h3>
+        <p>A closed-loop, air-cooled system with water use comparable to that of a mid-sized office building. No use of groundwater or private wells.</p>
+      </div>
+    </div>
+
+    <!-- Row 2: Traffic, Lighting, Site Screening -->
+    <div class="glance-grid-2">
+      <div class="glance-item">
+        <div class="glance-icon">
+          <svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
+            <rect x="8" y="28" width="48" height="8" rx="4" stroke="rgb(0,56,64)" stroke-width="2.5" fill="none"/>
+            <line x1="16" y1="28" x2="16" y2="36" stroke="rgb(0,56,64)" stroke-width="1.5"/>
+            <line x1="32" y1="28" x2="32" y2="36" stroke="rgb(0,56,64)" stroke-width="1.5" stroke-dasharray="2 2"/>
+            <line x1="48" y1="28" x2="48" y2="36" stroke="rgb(0,56,64)" stroke-width="1.5"/>
+            <rect x="20" y="18" width="10" height="10" rx="2" stroke="rgb(0,56,64)" stroke-width="2" fill="none"/>
+            <path d="M20 22 L25 18 L30 22" stroke="rgb(0,56,64)" stroke-width="1.5" fill="none"/>
+            <line x1="32" y1="44" x2="32" y2="52" stroke="rgb(0,56,64)" stroke-width="2" stroke-linecap="round"/>
+            <path d="M28 48 L32 52 L36 48" stroke="rgb(0,56,64)" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <h3>Traffic &amp; Access</h3>
+        <p>Designed with immediate access to Interstate 74 for efficient traffic management, ensuring the lowest possible impact on the community. Once construction is complete, truck traffic will be minimal.</p>
+      </div>
+      <div class="glance-item">
+        <div class="glance-icon">
+          <svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="32" cy="20" r="8" stroke="rgb(0,56,64)" stroke-width="2.5" fill="none"/>
+            <circle cx="32" cy="20" r="3" fill="rgb(0,56,64)"/>
+            <line x1="32" y1="28" x2="32" y2="42" stroke="rgb(0,56,64)" stroke-width="2.5" stroke-linecap="round"/>
+            <path d="M20 42 L32 42 L44 42" stroke="rgb(0,56,64)" stroke-width="2.5" stroke-linecap="round"/>
+            <line x1="20" y1="42" x2="16" y2="52" stroke="rgb(0,56,64)" stroke-width="2" stroke-linecap="round"/>
+            <line x1="44" y1="42" x2="48" y2="52" stroke="rgb(0,56,64)" stroke-width="2" stroke-linecap="round"/>
+            <path d="M22 50 Q32 44 42 50" stroke="rgb(0,194,178)" stroke-width="1.5" fill="none" stroke-dasharray="3 3"/>
+          </svg>
+        </div>
+        <h3>Lighting &amp; Noise</h3>
+        <p>Dark sky-compliant exterior lighting that minimizes light pollution. The project is designed to meet all requirements in Shelbyville's noise ordinances.</p>
+      </div>
+      <div class="glance-item">
+        <div class="glance-icon">
+          <svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
+            <path d="M12 52 C12 52 16 36 20 36 C24 36 24 44 28 44 C32 44 32 32 36 32 C40 32 40 40 44 40 C48 40 52 52 52 52" stroke="rgb(0,56,64)" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+            <circle cx="20" cy="20" r="6" stroke="rgb(0,56,64)" stroke-width="2" fill="none"/>
+            <circle cx="36" cy="16" r="4" stroke="rgb(0,56,64)" stroke-width="2" fill="none"/>
+            <circle cx="48" cy="22" r="5" stroke="rgb(0,56,64)" stroke-width="2" fill="none"/>
+            <line x1="8" y1="52" x2="56" y2="52" stroke="rgb(0,56,64)" stroke-width="2.5" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <h3>Site Screening</h3>
+        <p>Berms and landscaping for screening around the project that aligns with the native natural elements of the community.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== COMMUNITY BENEFITS ==================== -->
+<section class="benefits-section" id="benefits">
+  <div class="container">
+    <h2>Delivering Long-Term Value for Shelbyville</h2>
+    <div class="content">
+      <p>From initial construction to long-term operations, Project Hackman will create real economic opportunities for Shelbyville and the surrounding region. The project is estimated to support 330 full-time jobs upon full build out, including skilled roles in IT, engineering, facilities management and operations.</p>
+      <p>Beyond jobs, Project Hackman represents significant private investment in Shelbyville of up to $10 billion. This will generate consistent revenue that will lower the property tax burden on everyone in the community and help fund the priorities residents care about most, such as roads, emergency services and local schools.</p>
+      <p>One of the greatest factors in home values and community prosperity is the quality of local schools and services, and this project will provide historic funding for both. The meaningful revenue this project will bring to the City of Shelbyville and Shelbyville Central Schools will allow for significant improvements to emergency services, public infrastructure and educational opportunities for decades to come.</p>
+      <p>Prologis will cover all costs of infrastructure directly tied to our developments. We will work in coordination with local governments and utilities as early as possible to make sure all improvements are funded privately, not by residents. We're committed to ensuring that the benefits from this project stay right here in Shelbyville.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== ENVIRONMENTAL RESPONSIBILITY ==================== -->
+<section class="env-section">
+  <div class="container-wide">
+    <h2>Environmental Responsibility &amp; Infrastructure</h2>
+    <div class="env-grid">
+      <div class="env-item">
+        <h3>Water</h3>
+        <p>Project Hackman is designed with a closed-loop, air-cooled system that uses water equivalent to a mid-sized commercial office building. Because this system recirculates water, overall water use is comparable to, and often lower than, other commercial or industrial facilities of similar size. The project will not draw from local groundwater or any private wells.</p>
+        <p>The closed-loop cooling system uses water and non-toxic demineralization agents. When the system is flushed, the water is sent to the municipal sewer system for treatment. There is no pretreatment necessary for the discharged water.</p>
+        <p>Prologis will pay for any wastewater improvements necessary for our volume and will work with city engineers to determine what improvements, if any, are needed.</p>
+      </div>
+      <div class="env-item">
+        <h3>Stormwater &amp; Flood Protection</h3>
+        <p>This site is not located in a floodplain. As part of the development process, we will conduct extensive civil engineering work. Our initial plans include six to seven stormwater retention ponds designed to control runoff and protect surrounding properties.</p>
+        <p>We've engaged experienced civil engineers to design comprehensive grading and stormwater management plans. These plans are built to meet or exceed all state and local standards while following best practices for controlling runoff, erosion, and sediment.</p>
+      </div>
+      <div class="env-item">
+        <h3>Energy &amp; Grid Reliability</h3>
+        <p>Prologis is committed to covering 100% of the power-system upgrades needed to serve the site and will pay for 100% of all utility costs associated with the project.</p>
+        <p>Project Hackman is required to directly pay for any improvements necessary for our service connection, ensuring these costs are not passed on to residential ratepayers. These improvements will strengthen the broader utility network and benefit the entire community at no cost to taxpayers or ratepayers.</p>
+        <p>Because Prologis will fund the upgrades required to serve our facility, those costs will fall entirely on Prologis, not the existing residential or commercial customers. This approach ensures the community benefits from a stronger grid without bearing any of the expense.</p>
+      </div>
+      <div class="env-item">
+        <h3>Designed to Blend In</h3>
+        <p>Our goal is to keep Project Hackman as discreet as possible. Prologis is committed to thoughtful site planning that respects Shelbyville's community character:</p>
+        <ul style="list-style: disc; padding-left: 20px; margin-top: 8px;">
+          <li style="font-size: 0.95rem; line-height: 1.6; margin-bottom: 6px;">Thoughtful building placement with appropriate setbacks from public roads and neighboring properties</li>
+          <li style="font-size: 0.95rem; line-height: 1.6; margin-bottom: 6px;">Landscaping buffers using native vegetation to screen the facility</li>
+          <li style="font-size: 0.95rem; line-height: 1.6; margin-bottom: 6px;">Neutral building materials and colors that harmonize with the landscape</li>
+          <li style="font-size: 0.95rem; line-height: 1.6; margin-bottom: 6px;">Minimal signage to maintain the area's character</li>
+          <li style="font-size: 0.95rem; line-height: 1.6; margin-bottom: 6px;">Dark sky-compliant lighting that points downward and operates only when needed</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== FAQ ==================== -->
+<section class="faq-section" id="faq">
+  <div class="container-wide">
+    <h2 class="section-title">Frequently Asked Questions</h2>
+    <div class="faq-list">
+
+      <div class="faq-item">
+        <div class="faq-question">Why was this site selected?</div>
+        <div class="faq-answer">
+          <p>This location was chosen for several reasons. The site's immediate access to Interstate 74 allows us to manage traffic efficiently during construction and operations. Proximity to existing power infrastructure means energy can be delivered without the need for new transmission lines through other parts of the community, minimizing disruption.</p>
+          <p>Additionally, roughly 30% of the site is already zoned and entitled for this type of use. The current request is to voluntarily annex additional adjacent land with the same use, aligning with previous planning and the surrounding area.</p>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-question">Is this project for AI or cloud computing?</div>
+        <div class="faq-answer">
+          <p>This type of project could be used for either cloud or AI computing. The end use will be determined by the tenant(s) who lease the facilities. Prologis is the developer and owner of these buildings, and they will be leased by one of five customers and may be utilized for cloud computing, AI or a mixture of both.</p>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-question">How long will construction take?</div>
+        <div class="faq-answer">
+          <p>The full buildout of the entire project as currently planned would take approximately 10 years, completed in phases. This phased approach allows construction impacts to be managed over time and coordinate closely with local officials throughout the process.</p>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-question">Will the project increase traffic or noise?</div>
+        <div class="faq-answer">
+          <p>On traffic: One of the reasons the site was selected is the adjacency to Interstate 74, which helps manage traffic. During construction, we'll work closely with local officials to manage vehicle flow and make road improvements where needed. Once construction is complete, truck traffic will be minimal.</p>
+          <p>On noise: Project Hackman is in the process of completing an ambient noise study and will be held to a limit linked to the ambient measurements at the site. This project will incorporate appropriate soundproofing into the design.</p>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-question">Will this project affect water, wells or power rates?</div>
+        <div class="faq-answer">
+          <p><strong>Private Wells:</strong> Local groundwater will not be drawn from for this project. Therefore, there will be no impact on groundwater levels or private wells. The project will use municipal water only.</p>
+          <p><strong>Water Use:</strong> The project is designed with a closed-loop cooling system. Water usage will be equivalent to a mid-sized office building, which is significantly lower than many other industrial uses.</p>
+          <p><strong>Power Rates:</strong> Prologis is committed to funding 100% of the power-system upgrades needed to serve the site, along with 100% of all utility costs. Our project is required to directly pay for any improvements necessary for our service connection at no cost to the taxpayer.</p>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-question">How are backup generators and fire safety managed?</div>
+        <div class="faq-answer">
+          <p>Backup generators are there only for emergencies, like a power outage and for limited testing to make sure they work when needed. They run infrequently, are heavily regulated for fuel handling, noise, and air emissions, and are designed and maintained to operate safely.</p>
+          <p>Data centers are built with extensive fire protection systems and are designed to meet all applicable safety codes. We coordinate with local emergency services to ensure they have the information and access needed.</p>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-question">Will taxpayers pay for new roads or utilities?</div>
+        <div class="faq-answer">
+          <p>No. Prologis will cover all the costs of infrastructure directly tied to our developments. We will coordinate as early as possible with local governments and utilities to ensure that all improvements are funded privately, not by residents. Our project is required to directly pay for any improvements necessary for our service connections, including road improvements, power system upgrades and any wastewater improvements.</p>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-question">Will there be a lot of light at night?</div>
+        <div class="faq-answer">
+          <p>No. The project is designed with dark sky-compliant exterior lighting. Dark sky-compliant means outdoor lighting that minimizes light pollution by being fully shielded (pointing downward), using warm-toned lights, being no brighter than necessary, and only operating when needed using timers and sensors.</p>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-question">Will dynamite or blasting be used during construction?</div>
+        <div class="faq-answer">
+          <p>Prologis is committed to creating the minimal amount of disturbances possible when constructing this project. If blasting is needed, it would be limited. We work closely with local officials and follow all applicable regulations to ensure any such activities are conducted safely and with minimal disruption to the community.</p>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-question">Is this site in a floodplain?</div>
+        <div class="faq-answer">
+          <p>No, this land is not in a floodplain. As part of the development process, extensive civil engineering work will be done. Initial plans include six to seven stormwater retention ponds designed to meet or exceed all state and local standards for controlling runoff and protecting surrounding areas.</p>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-question">What happens if demand for data centers declines in the future?</div>
+        <div class="faq-answer">
+          <p>Data centers are built to support services people and businesses rely on every day, and demand for digital infrastructure is expected to grow for decades. These projects are typically backed by long-term customer commitments. Prologis currently owns 30 data centers within our portfolio, with some being over 35 years old and still in active use.</p>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-question">Why should the community believe Prologis will keep its commitments?</div>
+        <div class="faq-answer">
+          <p>Part of why Prologis has been in business for more than 40 years is our commitment to working closely with local leaders and community stakeholders to deliver projects that create real, lasting value&mdash;supporting local jobs, generating reliable tax revenue and helping attract businesses that strengthen communities.</p>
+          <p>Prologis has been active in the Indianapolis market for over 30 years, with developments across the state and more than 40 local employees. We have been building and operating data centers for more than 25 years. With this project, our priority is to deliver lasting benefits for Shelbyville through significant local investment, job creation and infrastructure improvements.</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ==================== CONTACT ==================== -->
+<section class="contact-section" id="contact">
+  <div class="container-wide">
+    <div class="contact-grid">
+      <div class="contact-left">
+        <h2>Have Questions?<br>Let's Connect.</h2>
+        <p>Want more details or to talk with our team? We're here to listen and provide clear, honest information about Project Hackman.</p>
+      </div>
+      <div>
+        <form class="contact-form" onsubmit="event.preventDefault(); alert('Thank you for your message! Our team will be in touch.');">
+          <div class="form-row">
+            <div class="form-group">
+              <label for="firstName">First name</label>
+              <input type="text" id="firstName" name="firstName" required>
+            </div>
+            <div class="form-group">
+              <label for="lastName">Last name</label>
+              <input type="text" id="lastName" name="lastName" required>
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="email">Email address</label>
+            <input type="email" id="email" name="email" placeholder="example@yourdomain.com" required>
+          </div>
+          <div class="form-group">
+            <label for="comment">Comment</label>
+            <textarea id="comment" name="comment" placeholder="Type your message here..."></textarea>
+          </div>
+          <p class="form-consent">By submitting this form, you acknowledge that you have read and agree to the <a href="https://www.prologis.com/terms-of-use" target="_blank">Terms of Use</a> and <a href="https://www.prologis.com/privacy-policy" target="_blank">Privacy Policy</a>.</p>
+          <button type="submit" class="btn-submit">Submit</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== FOOTER ==================== -->
+<footer class="footer">
+  <div class="container-wide">
+    <div class="footer-inner">
+      <div class="footer-logo">
+        <img src="prologis_logo.png" alt="Prologis">
+      </div>
+      <div class="footer-links">
+        <a href="https://www.prologis.com/privacy-policy" target="_blank">Privacy Policy</a>
+        <a href="https://www.prologis.com/terms-of-use" target="_blank">Terms of Use</a>
+        <a href="https://www.prologis.com/accessibility-statement" target="_blank">Accessibility Statement</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+
+</body>
+</html>
